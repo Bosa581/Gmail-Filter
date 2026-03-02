@@ -46,7 +46,13 @@ PROTECT_LABELS = {
     "STARRED",
     "IMPORTANT",
 }
-
+if not os.path.exists("credentials.json"):
+    raise RuntimeError(
+        "credentials.json not found.\n"
+        "Download OAuth credentials from Google Cloud Console\n"
+        "and place the file in this directory."
+    )
+flow = InstalledAppFlow.from_client_secrets_file("credentials.json", SCOPES)
 def get_gmail_service():
     creds = None
     if os.path.exists("token.json"):
